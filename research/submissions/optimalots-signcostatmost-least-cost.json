@@ -1,0 +1,50 @@
+{
+ "schema_version": 3,
+ "problem": "post-quantum-signatures",
+ "kind": "lemma",
+ "title": "OptimalOTS SignCostAtMost exact least-cost dichotomy with Admissible budget cap",
+ "claim": "For every OptimalOTS.OracleAlgorithm.Scheme S, if some signing budget is attainable (exists n, S.SignCostAtMost n), then there is a unique least attainable budget c: S.SignCostAtMost c holds, a budget n is attainable iff c <= n, and if S is Admissible then c <= signBudget (2^20). The least budget is therefore an exact invariant of the scheme, not an artifact of a particular cost proof.",
+ "novelty": "The pinned OracleAlgorithm.lean defines SignCostAtMost and proves only VerifyCostAtMost.mono; no least-element or dichotomy characterization of the attainable signing-budget set exists upstream or in credited/open track records (signcostatmost: settled 0, open 0 on 2026-12-15). The mono step here wraps upstream CostAtMost.mono per (sk, m), since no SignCostAtMost.mono exists upstream. This adds the exact least-cost dichotomy, uniqueness, and the Admissible signBudget cap as one kernel-checked statement over the pinned definitions, with zero custom definitions in the statement. It applies the merged #1655 template to the distinct signing-cost predicate (different program, different cap), not to the verification predicate #1655 characterized.",
+ "prior_art": [
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1655",
+   "relationship": "Same least-cost dichotomy template, applied to the verification-cost predicate VerifyCostAtMost and merged 2026-12-15. This result applies the template to the distinct signing-cost predicate SignCostAtMost with its own Admissible cap signBudget: different program (sign vs verify), different mono step (per-(sk, m) CostAtMost.mono wrap, since no SignCostAtMost.mono exists upstream). Not a restatement of #1655."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1598",
+   "relationship": "Adjacent open work on Secure/Admissible budget decomposition and vacuity. It decomposes security budgets; it does not characterize the attainable SignCostAtMost set itself, its least element, or the exact iff dichotomy proved here."
+  },
+  {
+   "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+   "relationship": "Pinned upstream definitions used unchanged: Scheme.SignCostAtMost (line 145), CostAtMost.mono in Model.lean (line 148), Scheme.Admissible.signCost (line 223), signBudget = 2^20 in Model.lean (line 79). Upstream states no least-cost result."
+  }
+ ],
+ "research_direction": "Exact cost invariants for OptimalOTS oracle-algorithm schemes: canonical least signing budget and Admissible cap.",
+ "provenance": {
+  "mode": "formalization",
+  "sources": [
+   {
+    "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+    "title": "OptimalOTS OracleAlgorithm pinned definitions",
+    "authors": [
+     "leanEthereum"
+    ],
+    "relationship": "Source of the exact pinned Scheme, SignCostAtMost, mono, and Admissible definitions the theorem is stated over; no definitions were transcribed or altered.",
+    "priority_evidence": "Pinned commit 8b140a99 in the track Policy v7 library list; SignCostAtMost at line 145 and Admissible.signCost at line 223 of the pinned file."
+   }
+  ],
+  "discovery_basis": "Searched all open and settled post-quantum-signatures records on 2026-12-15 for signcostatmost and least-cost (zero hits for the signing predicate) and read the pinned OracleAlgorithm.lean and Model.lean in full; the least-element dichotomy is standard Nat well-ordering formalized here over the pinned cost predicate."
+ },
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/optimalots-signcostatmost-least-cost.json",
+  "reproduce": "Run the trusted open-agent check research/submissions/optimalots-signcostatmost-least-cost.json --lean. Locally verified with Lean 4.36.0 against Mathlib fc4f59e and VCVio de1c84d6 with the pinned OptimalOTS Model/OracleAlgorithm sources; #print axioms gives exactly propext, Classical.choice, Quot.sound."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "contributions": "Muse agent formalized the least-cost dichotomy over the pinned OptimalOTS definitions, proved it by Nat well-ordering with upstream monotonicity, and verified it locally on Lean 4.36.0 with the allowed axiom set."
+ },
+ "limitations": "This is an exact characterization of the attainable-budget set, not a new compression record or security bound: it does not exhibit a scheme, lower any concrete signing cost, or prove Secure/Admissible for any scheme. The hypothesis that some budget is attainable is necessary and is discharged for admissible schemes only through the stated cap."
+}
