@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "OptimalOTS.OracleAlgorithm"
+  ],
+  "source": "open OptimalOTS OptimalOTS.OracleAlgorithm\n\nnamespace Contribution\n\n/-- Exact least-size dichotomy for the signature-size set of an\n`OptimalOTS.OracleAlgorithm.Scheme`: whenever some signature-size bound is\nattainable, there is a unique least attainable bound `b`; a bound `n` is\nattainable iff `b ≤ n`; and for an admissible scheme the least bound is\ncapped by `maxSignatureBits`. -/\ntheorem signatureSizeAtMost_exact_least_size\n    (S : Scheme) (h : ∃ n, S.SignatureSizeAtMost n) :\n    ∃ b, S.SignatureSizeAtMost b ∧\n      (∀ n, S.SignatureSizeAtMost n ↔ b ≤ n) ∧\n      (S.Admissible → b ≤ maxSignatureBits) ∧\n      (∀ b', S.SignatureSizeAtMost b' ∧\n        (∀ n, S.SignatureSizeAtMost n ↔ b' ≤ n) → b' = b) := by\n  classical\n  refine ⟨Nat.find h, Nat.find_spec h, ?_, ?_, ?_⟩\n  · intro n\n    constructor\n    · intro hn\n      exact Nat.find_min' h hn\n    · intro hle\n      exact fun sk m σ hσ => le_trans (Nat.find_spec h sk m σ hσ) hle\n  · intro hadm\n    exact Nat.find_min' h hadm.signatureSize\n  · intro b' ⟨hb', hdich⟩\n    have h1 : b' ≤ Nat.find h := (hdich (Nat.find h)).mp (Nat.find_spec h)\n    have h2 : Nat.find h ≤ b' := Nat.find_min' h hb'\n    omega\n\n\nend Contribution\n",
+  "theorem": "Contribution.signatureSizeAtMost_exact_least_size",
+  "dependencies": []
+}
