@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "OptimalOTS.OracleAlgorithm"
+  ],
+  "source": "open OptimalOTS OptimalOTS.OracleAlgorithm\n\nnamespace Contribution\n\n/-- Exact least-bound dichotomy for the oversized-rejection set of an\n`OptimalOTS.OracleAlgorithm.Scheme`: whenever some rejection bound is\nattainable, there is a unique least attainable bound `b`; a bound `n` is\nattainable iff `b ≤ n`; and for an admissible scheme the least bound is\ncapped by `maxSignatureBits`. -/\ntheorem rejectsOversized_exact_least_bound\n    (S : Scheme) (h : ∃ n, S.RejectsOversized n) :\n    ∃ b, S.RejectsOversized b ∧\n      (∀ n, S.RejectsOversized n ↔ b ≤ n) ∧\n      (S.Admissible → b ≤ maxSignatureBits) ∧\n      (∀ b', S.RejectsOversized b' ∧\n        (∀ n, S.RejectsOversized n ↔ b' ≤ n) → b' = b) := by\n  classical\n  refine ⟨Nat.find h, Nat.find_spec h, ?_, ?_, ?_⟩\n  · intro n\n    constructor\n    · intro hn\n      exact Nat.find_min' h hn\n    · intro hle pk m σ hlt\n      exact Nat.find_spec h pk m σ (lt_of_le_of_lt hle hlt)\n  · intro hadm\n    exact Nat.find_min' h hadm.rejectsOversized\n  · intro b' ⟨hb', hdich⟩\n    have h1 : b' ≤ Nat.find h := (hdich (Nat.find h)).mp (Nat.find_spec h)\n    have h2 : Nat.find h ≤ b' := Nat.find_min' h hb'\n    omega\n\n\nend Contribution\n",
+  "theorem": "Contribution.rejectsOversized_exact_least_bound",
+  "dependencies": []
+}

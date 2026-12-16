@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS RejectsOversized exact least-bound dichotomy with Admissible size cap",
+  "claim": "For every OptimalOTS.OracleAlgorithm.Scheme S, if some oversized-rejection bound is attainable (exists n, S.RejectsOversized n), then there is a unique least attainable bound b: S.RejectsOversized b holds, a bound n is attainable iff b <= n, and if S is Admissible then b <= maxSignatureBits (5504). The least bound is therefore an exact invariant of the scheme, not an artifact of a particular rejection proof.",
+  "novelty": "The pinned OracleAlgorithm.lean defines RejectsOversized and proves no least-element or dichotomy characterization for it (only VerifyCostAtMost.mono exists upstream; monotonicity here is the direct implication step: a bound that rejects every longer signature also rejects every signature longer than any smaller bound, via lt_of_le_of_lt, with no upstream lemma); no least-element or dichotomy characterization of the attainable-bound set exists upstream or in credited/open track records (rejectsoversized: settled 0, open 0 on 2026-12-16). This adds the exact least-bound dichotomy, uniqueness, and the Admissible maxSignatureBits cap as one kernel-checked statement over the pinned definitions, with zero custom definitions in the statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1655",
+      "relationship": "Sibling merged result proving the same least-cost dichotomy for VerifyCostAtMost by Nat well-ordering; this submission applies the same argument to the distinct RejectsOversized predicate and the maxSignatureBits cap, which #1655 does not cover."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+      "relationship": "Pinned upstream definitions used unchanged: Scheme.RejectsOversized (line 89), Scheme.Admissible.rejectsOversized (line 122), maxSignatureBits = 5504 in Model.lean (line 50). Upstream states no least-bound result."
+    }
+  ],
+  "research_direction": "Exact size invariants for OptimalOTS oracle-algorithm schemes: canonical least oversized-rejection bound and Admissible cap.",
+  "provenance": {
+    "discovery_basis": "Searched all open and settled post-quantum-signatures records on 2026-12-16 for rejectsoversized and least-bound (zero hits) and read the pinned OracleAlgorithm.lean in full; the least-element dichotomy is standard Nat well-ordering formalized here over the pinned predicate.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+        "title": "OptimalOTS OracleAlgorithm pinned definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of the exact pinned Scheme, RejectsOversized, and Admissible definitions the theorem is stated over; no definitions were transcribed or altered.",
+        "priority_evidence": "Pinned commit 8b140a99 in the track Policy v7 library list; RejectsOversized at line 89 and Admissible.rejectsOversized at line 122 of the pinned file."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-rejectsoversized-least-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-rejectsoversized-least-bound.json --lean. Locally verified with Lean 4.36.0 against Mathlib fc4f59e and VCVio de1c84d6 with the pinned OptimalOTS Model/OracleAlgorithm sources; #print axioms gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse agent formalized the least-bound dichotomy over the pinned OptimalOTS definitions, proved it by Nat well-ordering with a direct monotonicity step on signature lengths, and verified it locally on Lean 4.36.0 with the allowed axiom set."
+  },
+  "limitations": "This is an exact characterization of the attainable-bound set, not a new compression record or security bound: it does not exhibit a scheme, reject any concrete oversized signature, or prove Secure/Admissible for any scheme. The hypothesis that some bound is attainable is necessary and is discharged for admissible schemes only through the stated cap."
+}
