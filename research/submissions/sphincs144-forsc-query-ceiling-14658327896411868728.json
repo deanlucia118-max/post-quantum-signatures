@@ -1,0 +1,64 @@
+{
+ "schema_version": 3,
+ "problem": "post-quantum-signatures",
+ "kind": "lemma",
+ "title": "144-bit FORS+C query ceiling for the (63,7,22,22) witness: exact q* = 14658327896411868728",
+ "claim": "Fors144.queryCeiling proves a sharp two-sided query ceiling for the 144-bit compressed FORS+C security predicate secQ (the q16 predicate sec with a variable query count q) at the witness tuple (h,m,a,z)=(63,7,22,22): secQ holds at q* = 14658327896411868728 and fails at q*+1 = 14658327896411868729, where secQ q := average q (1/2^63) (fun r => (1-(1-1/2^22)^r)^6) * 2^144 <= 2^22 and average q p f is the q-query binomial average sum over r in range (q+1) of (q choose r) p^r (1-p)^(q-r) f r. The constant q* is exact: it is the largest q with S(q)*2^144 <= 2^22, computed by exact binomial arithmetic (S(q*-1)/2^-122 and S(q*)/2^-122 are below 1, S(q*+1)/2^-122 is above 1). This is the first Lean formal proof of a query ceiling on this track; the only prior ceiling (pr-187, q=69,436 at 128-bit) is a research note with a Python exact-integer certificate, not a Lean proof.",
+ "novelty": "First Lean proof of the query-ceiling species on this track, and the first exact two-sided ceiling at 144-bit. The only prior ceiling, pr-187 (69,436 queries at 128-bit), is a research note whose exact-integer certificate does not transfer to Lean (the integers (2^63-1)^q at q~1.5e19 have ~1e21 bits) and does not count toward attribution; this bundle is a genuine Lean proof with a new argument: an exp/ln sandwich with two-term log bounds and 30-term Taylor bounds that pins the (1-2^-63)^q factor to ~1e-20 relative accuracy, an exact-rational 30-term binomial head, and a geometric tail majorant. The constant q* = 14658327896411868728 is a specific, non-degenerate exact value (the PASS margin is 2.4e-19 and the FAIL margin 1.3e-20 relative), not a parameter sweep: it proves a sharp threshold (PASS at q*, FAIL at q*+1) for a pinned predicate, a new mathematical fact, not a re-run of pr-187 at a new parameter.",
+ "prior_art": [
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/404",
+   "relationship": "Credited: the 144-bit FORS+C structure floor at q_s=2^16 (138 hash values, in-kernel witness). This bundle takes its witness tuple (63,7,22,22) and its predicate sec, generalises sec to the variable-query predicate secQ, and proves the exact query ceiling q* for that witness; it proves a ceiling, not a floor, a different theorem about the same pinned predicate."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/187",
+   "relationship": "Research note (not a Lean proof): the 128-bit FORS+C query ceiling q=69,436 with a Python exact-integer certificate. This bundle is the first Lean formal proof of the query-ceiling species, at 144-bit, with a new exp/ln sandwich argument because the note's exact-integer certificate does not transfer to Lean at q~1.5e19."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/504",
+   "relationship": "Credited: the exact 144-bit FORS+C structure floor at q_s=2^16 (139 hash values, sharp). It confirms the (63,7,22,22) witness sits in the floor-attaining regime; this bundle proves the complementary exact query ceiling for that witness rather than another floor."
+  }
+ ],
+ "research_direction": "Flagship III-C: exact multi-query security bounds for 144-bit FORS+C at q_s = 2^16 and beyond.",
+ "provenance": {
+  "mode": "extension",
+  "sources": [
+   {
+    "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/404",
+    "title": "sphincs144-forsc-structure-floor-q16 (PR 404, credited)",
+    "authors": [],
+    "relationship": "The 144-bit structure floor whose witness tuple (63,7,22,22) and predicate sec this bundle generalises to the variable-query predicate secQ; the definitions mass, average and the lemmas p01, mass_nn, g_nn, binom_upper, geometric_budget, innerle are adapted from it.",
+    "priority_evidence": "Credited bundle sphincs144-forsc-structure-floor-q16 (Fors144.result); vendored in this wallet's pqs144 working set; fetched 2026-12-15."
+   },
+   {
+    "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/notes/fors-query-ceiling-69436.md",
+    "title": "fors-query-ceiling-69436 (research note, pr-187)",
+    "authors": [],
+    "relationship": "The query-ceiling species origin: the 128-bit ceiling q=69,436 with a Python exact-integer certificate. This bundle is the first Lean proof of the species; no declaration is copied from the note (its certificate is Python, not Lean).",
+    "priority_evidence": "Research note on the research branch, 6,796 B; read 2026-12-15."
+   },
+   {
+    "reference": "https://github.com/nconsigny/SPHINCs-/blob/213a5539ddffb3d1678d15ac9fed3e0299237931/docs/SECURITY-ANALYSIS.md",
+    "title": "SPHINCs- security analysis, section 3 (C13-X-f1)",
+    "authors": [
+     "nconsigny"
+    ],
+    "relationship": "The compressed (k-1)-tree x 2^-z FORS+C predicate that secQ formalizes at the 144-bit target.",
+    "priority_evidence": "Pinned revision 213a5539, cited by the track README."
+   }
+  ],
+  "discovery_basis": "On 2026-12-15 I surveyed the PQS track's credited query ceilings and the 144-bit FORS+C witness (63,7,22,22) from the q16 structure floor, and computed the exact query ceiling q* = 14658327896411868728 by exact binomial arithmetic (two independent mpmath runs, dps=100 R=80 and dps=200 R=100, agree; S(q*)/2^-122 is below 1 by 2.37e-19 and S(q*+1)/2^-122 is above 1 by 1.36e-20)."
+ },
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/sphincs144-forsc-query-ceiling-14658327896411868728.json",
+  "reproduce": "Prepend the nine imports, wrap the source in namespace B_<bundle_sha256>, and compile with Lean 4.36.0 + Mathlib fc4f59e5 (lake env lean); #print axioms Fors144.queryCeiling lists only propext, Classical.choice, Quot.sound. Hosted: pnp preflight PR_NUMBER --wait (6-checker + 32 KB statement). Self-contained (dependencies: [])."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "contributions": "OWN and NEW in this bundle: (i) the exact query ceiling q* = 14658327896411868728 for the 144-bit FORS+C witness (63,7,22,22), computed by exact binomial arithmetic; (ii) the first Lean proof of the query-ceiling species (pr-187 is a research note, not a Lean proof); (iii) the exp/ln sandwich machinery (two-term log bounds, 30-term Taylor bounds, geometric tail majorant) that pins (1-2^-63)^q to ~1e-20 relative accuracy. ADAPTED from the credited q16 structure floor (PR #404, Fors144.result): the definitions mass, average and the lemmas p01, mass_nn, g_nn, binom_upper, geometric_budget, innerle, re-typed for the variable-query predicate secQ. No declaration is copied from pr-187 (its certificate is Python, not Lean)."
+ },
+ "limitations": "Only the single witness tuple (63,7,22,22) and the compressed (k-1)-tree x 2^-z FORS+C predicate of SECURITY-ANALYSIS.md section 3 at the 144-bit target; not a universal ceiling over all (h,m,a,z), not the plain k-tree predicate, and not a QROM reduction. The proof is a sharp exact-rational enclosure (30-term head + geometric tail + exp/ln sandwich), not a closed-form formula for q* as a function of the parameters. The margins are tight (PASS 2.4e-19, FAIL 1.3e-20 relative), so the argument depends on the exact 25-digit rational bounds L1, U1, H*_ub, H'_lb, b30_ub recorded in the proof. The theorem is about the stated upstream predicate and this track's model at 144-bit."
+}
